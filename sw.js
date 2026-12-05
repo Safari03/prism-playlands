@@ -1,0 +1,6 @@
+// Generated complete offline shell. Updates wait until old clients close.
+const CACHE='prism-playlands-shell-9af469b3cf7c0ba7';
+const FILES=["icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","index.html","manifest.webmanifest","src/audio.js","src/frame.js","src/input.js","src/main.js","src/model.js","src/scene.js","src/storage.js","src/worlds.js","style.css","vendor/THREE-LICENSE.txt","vendor/three.min.js"];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(FILES.map(p=>new Request(p,{cache:'reload'})));}catch(error){await caches.delete(CACHE);throw error;}})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('prism-playlands-shell-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE),hit=r.mode==='navigate'?await c.match(new URL('index.html',self.registration.scope)):await c.match(r,{ignoreSearch:true});if(hit)return hit;try{return await fetch(r);}catch{return new Response('Offline file unavailable',{status:504});}})());});
